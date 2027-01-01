@@ -8,7 +8,8 @@ if (file("google-services.json").exists()) {
 
 android {
     namespace = "com.mediamis.messenger"
-    compileSdk = 37
+    compileSdk = 36
+    buildToolsVersion = "36.0.0"
 
     defaultConfig {
         applicationId = "com.mediamis.messenger"
