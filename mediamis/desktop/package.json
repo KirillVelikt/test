@@ -1,0 +1,36 @@
+{
+  "name": "mediamis-desktop",
+  "version": "7.1.0",
+  "private": true,
+  "description": "MediaMIS Messenger desktop client",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "python scripts/generate-icon.py && electron-builder --win --x64 --publish never",
+    "dist:linux": "python scripts/generate-icon.py && electron-builder --linux AppImage --x64",
+    "dist:mac": "python scripts/generate-icon.py && electron-builder --mac dmg --universal"
+  },
+  "devDependencies": {
+    "electron": "45.0.0",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "ru.mediamis.messenger",
+    "productName": "MediaMIS",
+    "asar": true,
+    "directories": { "output": "release" },
+    "files": ["src/**/*", "assets/**/*", "package.json"],
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "linux": { "target": ["AppImage"], "category": "Network;InstantMessaging;" },
+    "mac": { "target": ["dmg"], "category": "public.app-category.social-networking" }
+  }
+}
