@@ -207,7 +207,7 @@ public class MainActivity extends Activity {
         if (webView == null || !callId.matches("[a-f0-9]{32}")) return;
         pendingCallId = "";
         webView.post(() -> webView.evaluateJavascript(
-            "(()=>{const u=new URL(location.href);u.searchParams.set('call'," +
+            "(()=>{const u=new URL('calls.php',location.href);u.searchParams.set('call'," +
                 org.json.JSONObject.quote(callId) + ");location.href=u.href;})()", null));
     }
 
