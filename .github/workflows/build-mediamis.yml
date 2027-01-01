@@ -23,6 +23,8 @@ jobs:
           node-version: '24.22.0'
           cache: npm
           cache-dependency-path: mediamis/desktop/package.json
+      - name: Validate MediaMIS build config
+        run: node mediamis/scripts/validate-config.mjs mediamis/mediamis-config.json
       - name: Setup Python for icon generation
         uses: actions/setup-python@v5
         with:
@@ -69,7 +71,7 @@ jobs:
           java-version: '17'
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
-      - name: Install Android SDK Platform 37
+      - name: Install Android SDK Platform 36
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
       - name: Setup Gradle 9.6.0
         uses: gradle/actions/setup-gradle@v4
