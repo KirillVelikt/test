@@ -1,6 +1,6 @@
 {
   "name": "mediamis-desktop",
-  "version": "7.1.0",
+  "version": "7.2.0",
   "private": true,
   "description": "MediaMIS Messenger desktop client",
   "main": "src/main.cjs",
@@ -20,6 +20,12 @@
     "asar": true,
     "directories": { "output": "release" },
     "files": ["src/**/*", "assets/**/*", "package.json"],
+    "extraResources": [
+      {
+        "from": "../mediamis-config.json",
+        "to": "mediamis-config.json"
+      }
+    ],
     "win": {
       "target": ["nsis", "portable"],
       "icon": "assets/icon.ico"
