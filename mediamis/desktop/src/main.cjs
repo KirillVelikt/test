@@ -101,7 +101,7 @@ function showWindow(callId = '') {
   mainWindow.focus();
 
   if (callId && /^[a-f0-9]{32}$/.test(callId)) {
-    const targetUrl = new URL(appUrl);
+    const targetUrl = new URL('calls.php', appUrl);
     targetUrl.searchParams.set('call', callId);
     if (mainWindow.webContents.getURL().startsWith(allowedOrigin)) {
       mainWindow.webContents.loadURL(targetUrl.href);
