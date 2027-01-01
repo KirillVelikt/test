@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "app": {
+    "name": "MediaMIS Messenger",
+    "version": "7.5.4"
+  },
+  "server": {
+    "app_url": "https://mediamis.ru/app.php",
+    "allowed_origin": "https://mediamis.ru"
+  },
+  "android": {
+    "application_id": "com.mediamis.messenger",
+    "version_code": 754,
+    "min_sdk": 26,
+    "target_sdk": 36
+  },
+  "desktop": {
+    "app_id": "ru.mediamis.messenger",
+    "product_name": "MediaMIS",
+    "window_width": 1440,
+    "window_height": 920,
+    "min_width": 820,
+    "min_height": 620,
+    "start_minimized": false,
+    "minimize_to_tray_on_close": true
+  },
+  "database": {
+    "connection_mode": "server_side_only",
+    "credentials_in_client": false,
+    "configured_on": "REG.RU Host-A"
+  },
+  "push": {
+    "android_fcm_enabled": false,
+    "web_push_enabled": false
+  }
+}
