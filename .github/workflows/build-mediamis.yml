@@ -25,6 +25,8 @@ jobs:
           cache-dependency-path: mediamis/desktop/package.json
       - name: Validate MediaMIS build config
         run: node mediamis/scripts/validate-config.mjs mediamis/mediamis-config.json
+      - name: Apply MediaMIS desktop metadata
+        run: node mediamis/scripts/apply-desktop-config.mjs
       - name: Setup Python for icon generation
         uses: actions/setup-python@v5
         with:
