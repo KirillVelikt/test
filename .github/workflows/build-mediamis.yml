@@ -4,8 +4,7 @@ on:
   push:
     branches: [mediamis-build]
     paths:
-      - 'mediamis/**'
-      - '.github/workflows/build-mediamis.yml'
+      - 'mediamis/mediamis-config.json'
   workflow_dispatch:
 
 permissions:
@@ -57,6 +56,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node.js for config validation
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.0'
+      - name: Validate MediaMIS build config
+        run: node mediamis/scripts/validate-config.mjs mediamis/mediamis-config.json
       - name: Setup JDK 17
         uses: actions/setup-java@v4
         with:
