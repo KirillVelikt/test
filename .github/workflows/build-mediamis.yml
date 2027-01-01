@@ -65,11 +65,11 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
       - name: Install Android SDK Platform 37
-        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"
-      - name: Setup Gradle 9.9.3
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+      - name: Setup Gradle 9.6.0
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.9.3'
+          gradle-version: '9.6.0'
       - name: Build APK
         run: gradle -p mediamis/mobile/android --no-daemon clean assembleDebug
       - name: Verify APK
